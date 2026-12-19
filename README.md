@@ -1,90 +1,133 @@
+<!--
+维护约定
+1. 「精选贡献」最多保留 4 条，有更硬的 PR 合并后替换最弱的一条。
+2. 新合并的 PR 加到对应仓库折叠块里的分类下；新仓库复制一个 <details> 块即可。
+3. 合并数、Star 数都是徽章实时统计，正文里不写死数字。
+-->
+
 <div align="center">
 
-<h1>Agent / LLM Engineer</h1>
+<h1>Sun Shihao · Agent Engineer</h1>
 
-<p>独立构建 Agent 系统，也参与成熟开源项目演进。</p>
+<p>做 Agent 系统，也给成熟的 Agent 框架修真实的 bug。</p>
 
 <p>
-  <a href="mailto:1665738773@qq.com">
-    <img src="https://img.shields.io/badge/Open_to_Work-Agent_Roles-2ea44f?style=for-the-badge" alt="正在寻找 Agent 相关工作" />
-  </a>
-  <a href="mailto:1665738773@qq.com">
-    <img src="https://img.shields.io/badge/Email-1665738773%40qq.com-d14836?style=for-the-badge" alt="邮箱：1665738773@qq.com" />
-  </a>
+  <a href="mailto:1665738773@qq.com"><img src="https://img.shields.io/badge/Open_to_Work-Agent_实习%20%2F%20全职-2ea44f?style=for-the-badge" alt="Open to Work" /></a>
+  <a href="mailto:1665738773@qq.com"><img src="https://img.shields.io/badge/Email-1665738773%40qq.com-d14836?style=for-the-badge" alt="Email" /></a>
 </p>
 
 <p>
-  <a href="https://github.com/search?q=author%3Asun-sh+is%3Apr+is%3Amerged+repo%3Abytedance%2Fdeer-flow+repo%3ATencent%2FWeKnora&amp;type=pullrequests">
-    <img src="https://img.shields.io/github/issues-search?query=author%3Asun-sh%20is%3Apr%20is%3Amerged%20repo%3Abytedance%2Fdeer-flow%20repo%3ATencent%2FWeKnora&amp;label=Merged%20PRs&amp;color=2ea44f&amp;style=flat-square" alt="两个项目中已合并的 PR 总数" />
-  </a>
-  &nbsp;·&nbsp; 2 个独立项目&nbsp;&nbsp;·&nbsp;&nbsp;2 个开源项目贡献
+  <a href="https://github.com/search?q=author%3Asun-sh+is%3Apr+is%3Amerged+-user%3Asun-sh&type=pullrequests"><img src="https://img.shields.io/github/issues-search?query=author%3Asun-sh%20is%3Apr%20is%3Amerged%20-user%3Asun-sh&label=Merged%20PRs&color=2ea44f&style=flat-square" alt="Merged PRs" /></a>
+  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
 </p>
 
 </div>
 
+我关注 Agent 落到生产时最容易出问题的几个地方：流式输出、并发、中断下的正确性，工具与 Skill 的安全边界，以及怎么用评测证明效果。
+
 ---
+
+## 精选贡献
+
+| | 问题 | 做法与结果 |
+| --- | --- | --- |
+| **性能**<br/>[WeKnora #4544](https://github.com/Tencent/WeKnora/pull/4544) | 文档来源定位对每个片段都全文扫描一遍，耗时随「行数 × 文档长度」增长 | 改为单次扫描建立匹配索引，并用差分测试与旧实现逐一比对结果；2,000 行 CSV **395ms → 10.4ms** |
+| **并发**<br/>[WeKnora #5328](https://github.com/Tencent/WeKnora/pull/5328) | 并发抽取知识图谱时，两个事务以相反顺序锁住同一批实体，触发 Neo4j 死锁 | 节点和关系按统一规则排序后再合并，从根源消除锁顺序环，而不是靠重试兜底；边的方向保持不变 |
+| **安全**<br/>[DeerFlow #7081](https://github.com/bytedance/deer-flow/pull/7081) | Skill 包的可执行文件检测只在文件开头匹配 ELF / PE / Mach-O 标识，前面加一个空白字节就能同时绕过三层检查 | 检测时跳过有限长度的前置填充，三层检查共用同一逻辑，补充 10 个回归用例 |
+| **Agent 流式**<br/>[WeKnora #4780](https://github.com/Tencent/WeKnora/pull/4780) | 模型流式回答到一半报错重试，失败的半截草稿和重试结果被拼在一起展示和保存 | 重试前撤回失败草稿；用户主动停止时保留已输出内容 |
 
 ## 开源贡献
 
-### DeerFlow
+<details>
+<summary>
+  <b>Tencent/WeKnora</b> · Go · RAG / Agent 知识库平台 &nbsp;
+  <img src="https://img.shields.io/github/stars/Tencent/WeKnora?style=flat-square&label=Stars" alt="Stars" />
+  <img src="https://img.shields.io/github/issues-search?query=repo%3ATencent%2FWeKnora%20is%3Apr%20is%3Amerged%20author%3Asun-sh&label=merged&color=2ea44f&style=flat-square" alt="Merged" />
+</summary>
 
-<p>
-  <a href="https://github.com/bytedance/deer-flow"><strong>bytedance/deer-flow</strong></a>
-  &nbsp;
-  <a href="https://github.com/bytedance/deer-flow">
-    <img src="https://raw.githubusercontent.com/sun-sh/sun-sh/main/assets/stars/deer-flow.svg" alt="DeerFlow Stars" />
-  </a>
-  <a href="https://github.com/bytedance/deer-flow/pulls?q=is%3Apr+is%3Amerged+author%3Asun-sh">
-    <img src="https://img.shields.io/github/issues-search?query=repo%3Abytedance%2Fdeer-flow%20is%3Apr%20is%3Amerged%20author%3Asun-sh&amp;label=Merged%20PRs&amp;color=2ea44f&amp;style=flat-square" alt="DeerFlow 已合并 PR 数" />
-  </a>
-</p>
+<br/>
 
-针对 Skill 扫描中可执行文件漏检、项目上传取消后资源清理不完整的问题，完善二进制识别与异步清理流程，并补充边界回归测试；修复已合并至主线。
+**性能**
+- [#4544](https://github.com/Tencent/WeKnora/pull/4544) 文档来源定位改为单次扫描建索引，2,000 行 395ms → 10.4ms
+- [#5373](https://github.com/Tencent/WeKnora/pull/5373) Agent 每轮启动前的知识库元数据读取，从 2N 次串行查询合并为 1 次批量查询
+- [#5368](https://github.com/Tencent/WeKnora/pull/5368) 加载 Agent 对话历史时跳过用不到的附件查询
+- [#5036](https://github.com/Tencent/WeKnora/pull/5036) Wiki 图谱悬停与布局动画只更新变化的节点和边，不再整图重写 SVG
 
-[查看全部已合并 PR →](https://github.com/bytedance/deer-flow/pulls?q=is%3Apr+is%3Amerged+author%3Asun-sh)
+**并发与可靠性**
+- [#5328](https://github.com/Tencent/WeKnora/pull/5328) 统一 Neo4j 合并时的加锁顺序，消除并发图谱写入的死锁
+- [#4884](https://github.com/Tencent/WeKnora/pull/4884) 知识图谱查询的并发 worker 加 panic 隔离，单个知识库出错不再导致进程退出
+- [#4780](https://github.com/Tencent/WeKnora/pull/4780) 流式回答失败重试前撤回残留草稿
+- [#4659](https://github.com/Tencent/WeKnora/pull/4659) 多知识库检索按 Embedding 维度分组，避免同模型不同维度的向量混用
 
-### WeKnora
+**编码与文件处理**
+- [#4609](https://github.com/Tencent/WeKnora/pull/4609) · [#4583](https://github.com/Tencent/WeKnora/pull/4583) 错误信息按 UTF-8 字符边界截断，中文报错不再出现乱码
+- [#4647](https://github.com/Tencent/WeKnora/pull/4647) · [#4752](https://github.com/Tencent/WeKnora/pull/4752) 上传时正确转义文件名、IM 附件保留原始文件名
 
-<p>
-  <a href="https://github.com/Tencent/WeKnora"><strong>Tencent/WeKnora</strong></a>
-  &nbsp;
-  <a href="https://github.com/Tencent/WeKnora">
-    <img src="https://raw.githubusercontent.com/sun-sh/sun-sh/main/assets/stars/weknora.svg" alt="WeKnora Stars" />
-  </a>
-  <a href="https://github.com/Tencent/WeKnora/pulls?q=is%3Apr+is%3Amerged+author%3Asun-sh">
-    <img src="https://img.shields.io/github/issues-search?query=repo%3ATencent%2FWeKnora%20is%3Apr%20is%3Amerged%20author%3Asun-sh&amp;label=Merged%20PRs&amp;color=2ea44f&amp;style=flat-square" alt="WeKnora 已合并 PR 数" />
-  </a>
-</p>
+**功能**
+- [#4707](https://github.com/Tencent/WeKnora/pull/4707) Wiki 知识库支持「仅手动维护」：关闭自动生成，切换时安全清理排队任务（后端、前端、6 种语言与 API 文档）
 
-围绕 Agent 与 RAG 链路，修复流式重试残留、跨知识库 Embedding 维度混用、UTF-8 截断和文件处理问题；补充知识图谱任务 panic 保护与仅手动维护的知识库模式，并优化文档来源定位性能，其中 7 个贡献已进入 v0.9.0 发布版本，相关改动已合并至主线。
+<a href="https://github.com/Tencent/WeKnora/pulls?q=is%3Apr+is%3Amerged+author%3Asun-sh">全部已合并 PR →</a>
 
-> **文档来源定位：约 395ms → 10.4ms**<br />
-> 将重复全文扫描改为单次扫描构建匹配索引。数据来自本地单次微基准测试，输入为 2,000 行、7 列的 CSV 形态数据。
+</details>
 
-[查看全部已合并 PR →](https://github.com/Tencent/WeKnora/pulls?q=is%3Apr+is%3Amerged+author%3Asun-sh)
+<details>
+<summary>
+  <b>bytedance/deer-flow</b> · Python · 长任务 SuperAgent 框架 &nbsp;
+  <img src="https://img.shields.io/github/stars/bytedance/deer-flow?style=flat-square&label=Stars" alt="Stars" />
+  <img src="https://img.shields.io/github/issues-search?query=repo%3Abytedance%2Fdeer-flow%20is%3Apr%20is%3Amerged%20author%3Asun-sh&label=merged&color=2ea44f&style=flat-square" alt="Merged" />
+</summary>
+
+<br/>
+
+**安全**
+- [#7081](https://github.com/bytedance/deer-flow/pull/7081) Skill 包可执行文件检测可被前置空白字节绕过，修复后预检、解压、目录扫描三层同时生效
+
+**可靠性**
+- [#7360](https://github.com/bytedance/deer-flow/pull/7360) 项目文档上传被取消时清理暂存文件，且不改变原有的响应语义
+
+<a href="https://github.com/bytedance/deer-flow/pulls?q=is%3Apr+is%3Amerged+author%3Asun-sh">全部已合并 PR →</a>
+
+</details>
+
+<details>
+<summary>
+  <b>langgenius/dify</b> · Python · LLM 应用与 Agent 平台 &nbsp;
+  <img src="https://img.shields.io/github/stars/langgenius/dify?style=flat-square&label=Stars" alt="Stars" />
+  <img src="https://img.shields.io/github/issues-search?query=repo%3Alanggenius%2Fdify%20is%3Apr%20is%3Amerged%20author%3Asun-sh&label=merged&color=2ea44f&style=flat-square" alt="Merged" />
+</summary>
+
+<br/>
+
+**类型安全**
+- [#48753](https://github.com/langgenius/dify/pull/48753) · [#48754](https://github.com/langgenius/dify/pull/48754) CoT Agent 输出解析器与 Agent App 运行时的测试通过 strict pyrefly 检查
+
+<a href="https://github.com/langgenius/dify/pulls?q=is%3Apr+is%3Amerged+author%3Asun-sh">全部已合并 PR →</a>
+
+</details>
 
 ---
 
 ## 个人项目
 
-### Forge Agent · 本机 Coding Agent
+### [Forge Agent](https://github.com/sun-sh/forge-agent) · 本机 Coding Agent · TypeScript
 
-独立构建本机 Web Coding Agent，围绕“任务是否真的完成”设计执行闭环：基于 Pi runtime 负责模型与工具循环，Forge 自己实现项目会话、规划/实现/验证/审阅、保护路径和中断恢复；将修改结果、验证证据与 Git diff 放在同一工作台中，让代码交付可追踪、可复核。
+> 让 Coding Agent 交付的代码「改了什么、验证过没有、中断后能不能接着做」都有据可查。
 
-[查看项目 →](https://github.com/sun-sh/forge-agent)
+- 模型与工具循环基于 [Pi](https://github.com/earendil-works/pi)，我实现上层的**宿主控制**：任务状态机、检查点与中断恢复、执行预算
+- **验证门禁**：项目内配置 `verify` 命令和受保护路径，测试被改或验证不通过就不算交付
+- Web 工作区同时展示对话、Git diff、终端和验证结果；子 Agent 可在独立 worktree 中并行提出补丁
 
-### Atlas BI · 企业级电商 NL2SQL 分析平台
+### [Atlas BI](https://github.com/sun-sh/atlas-bi-nl2sql) · 电商 NL2SQL 分析平台 · Python
 
-独立实现电商数据分析工作台，以 LangGraph 串联 Schema 混合检索、SQL 生成与失败自修复；通过 AST 校验和只读执行控制查询边界，支持流式解读、连续追问与查询追踪。
+> 用中文问经营数据，得到只读、可核对的 SQL 和结论。
 
-[查看项目 →](https://github.com/sun-sh/atlas-bi-nl2sql)
-
----
+- **LangGraph** 编排：意图守卫 → Schema 检索 → 结构化规划 → SQL 生成与自修复 → AST 校验 → 只读执行
+- **SQL 安全**：单条 SELECT、表与函数白名单、敏感字段拦截、子查询深度限制、超时与行数上限
+- **评测驱动**：312 条测试接入 CI；独立 holdout 集答案正确 30/30，并单独统计规划正确率
 
 <div align="center">
-
-正在寻找 <strong>Agent 相关工作(实习/全职)</strong>，欢迎联系。
-
-<a href="mailto:1665738773@qq.com">1665738773@qq.com</a>
-
+<br />
+正在找 <b>Agent 相关的实习 / 全职</b>，欢迎通过 <a href="mailto:1665738773@qq.com">1665738773@qq.com</a> 联系我。
 </div>
