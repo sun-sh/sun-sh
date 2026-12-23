@@ -124,8 +124,8 @@
 > 用中文问经营数据，得到只读、可核对的 SQL 和结论。
 
 - **LangGraph** 有界自修复编排 + **`semantic.yaml` 单一事实源**（统一驱动 DDL、Prompt、指标表达式、过滤条件映射与评测常量）
-- **SQL 安全与事实校验**：`sqlglot` AST 白名单、跨 Schema / 敏感字段拦截、超时取消；模型解读须过 `result_digest` 零误差精度核对，否则降级确定性摘要
-- **工程与评测**：支持 Docker Compose 一键部署，**319 条测试**（含全部 6 个页面 Playwright E2E 与 SSE 粘帧回归）接入 CI；独立 holdout 集答案正确 30/30
+- **SQL 安全与事实校验**：`sqlglot` 全 AST 拦截写入/DDL/可写 CTE/行锁，PG/MySQL 会话级只读（真实 PostgreSQL 16 读写账号 CI 验证）；模型解读须过 `result_digest` 零误差精度核对
+- **工程与评测**：支持 Docker Compose 一键部署，**321 条测试**（含 6 页面 Playwright E2E、SSE 粘帧与可写 CTE 回归）接入 CI；独立 holdout 集答案正确 30/30
 
 <div align="center">
 <br />
