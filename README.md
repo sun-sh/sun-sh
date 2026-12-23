@@ -115,17 +115,17 @@
 
 > 让 Coding Agent 交付的代码「改了什么、验证过没有、中断后能不能接着做」都有据可查。
 
-- 模型与工具循环基于 [Pi](https://github.com/earendil-works/pi)，我实现上层的**宿主控制**：任务状态机、检查点与中断恢复、执行预算
-- **验证门禁**：项目内配置 `verify` 命令和受保护路径，测试被改或验证不通过就不算交付
-- Web 工作区同时展示对话、Git diff、终端和验证结果；子 Agent 可在独立 worktree 中并行提出补丁
+- 模型与工具循环基于 [Pi](https://github.com/earendil-works/pi)，我实现上层的**宿主控制**：任务状态机、检查点恢复、五维预算、`protected.ts` 防 TOCTOU 保护路径（逐层 `lstat` + `realpath` + `ino/mtime/size`）与公网 IP 固定防 SSRF
+- 接入 **MCP 四种暴露策略**（`Codemode / Deferred / Direct / Hidden`）、**三层跨会话记忆**（`global / project / session` + `provenance` 审阅队列）与独立 worktree 子 Agent 补丁提案
+- 保留 45 次 **SWE-bench Lite 三组消融**实测与无 Key 补判流水线：证实默认独立 Reviewer 误拦 4 份通过补丁且 Token 达 **2.74×**，据此保持 Adaptive 为默认
 
 ### [Atlas BI](https://github.com/sun-sh/atlas-bi-nl2sql) · 电商 NL2SQL 分析平台 · Python
 
 > 用中文问经营数据，得到只读、可核对的 SQL 和结论。
 
-- **LangGraph** 编排：意图守卫 → Schema 检索 → 结构化规划 → SQL 生成与自修复 → AST 校验 → 只读执行
-- **SQL 安全**：单条 SELECT、表与函数白名单、敏感字段拦截、子查询深度限制、超时与行数上限
-- **评测驱动**：312 条测试接入 CI；独立 holdout 集答案正确 30/30，并单独统计规划正确率
+- **LangGraph** 有界自修复编排 + **`semantic.yaml` 单一事实源**（统一驱动 DDL、Prompt、指标表达式、过滤条件映射与评测常量）
+- **SQL 安全与事实校验**：`sqlglot` AST 白名单、跨 Schema / 敏感字段拦截、超时取消；模型解读须过 `result_digest` 零误差精度核对，否则降级确定性摘要
+- **工程与评测**：支持 Docker Compose 一键部署，**319 条测试**（含全部 6 个页面 Playwright E2E 与 SSE 粘帧回归）接入 CI；独立 holdout 集答案正确 30/30
 
 <div align="center">
 <br />
