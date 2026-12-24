@@ -116,8 +116,8 @@
 > 让 Coding Agent 交付的代码「改了什么、验证过没有、中断后能不能接着做」都有据可查。
 
 - 模型与工具循环基于 [Pi](https://github.com/earendil-works/pi)，我实现上层的**宿主控制**：任务状态机、检查点恢复、五维预算、写时零副作用语法诊断、零配置受影响测试门禁（`DirectEvidenceGate`）、可选 Docker 容器沙箱（`--network none` / `--cap-drop=ALL` / `--read-only`）与防 TOCTOU 保护路径
-- 接入 **MCP 四种暴露策略**（`Codemode / Deferred / Direct / Hidden`）、**三层跨会话记忆**（`global / project / session` + `provenance` 审阅队列）与独立 worktree 子 Agent 补丁提案；**1,017 条测试**与独立无头浏览器 CI 全绿
-- 保留多轮历史 **SWE-bench Lite 消融与逐题失败归因**（2026-11-12 45 次、2026-12-23/24 陌生仓库 36 次，各自绑定对应提交）：用数据证伪默认独立 Reviewer，并以 `InspectReadGuard` 将 `planned` 总 Token 降低 **61.6%**，据此保持 Adaptive/Direct 为默认（`v0.3.0` 新增诊断/沙箱改动待新仓库对照实测）
+- 接入 **MCP 四种暴露策略**（`Codemode / Deferred / Direct / Hidden`）、**三层跨会话记忆**（`global / project / session` + `provenance` 审阅队列）与独立 worktree 子 Agent 补丁提案；**1,020 条测试**与独立无头浏览器 CI 全绿
+- 保留多轮 **SWE-bench Lite 消融、逐题失败归因与 Forge Direct vs 底层 Bare Pi 对照**：用历史数据证伪默认独立 Reviewer，以 `InspectReadGuard` 将 `planned` 总 Token 降低 **61.6%**；在最新 3 个陌生仓库对照中依据 trace 删除负收益常驻 prompt/重复测试工具，将 Direct Token 压降 **37.3%**（通过率与 Bare Pi 持平 4/6，明确宿主治理与 fail-closed 护栏边界）
 
 ### [Atlas BI](https://github.com/sun-sh/atlas-bi-nl2sql) · 电商 NL2SQL 分析平台 · Python
 
