@@ -123,9 +123,9 @@
 
 > 用中文问经营数据，得到只读、可核对的 SQL 和结论。
 
-- **LangGraph** 有界自修复编排 + **`semantic.yaml` 单一事实源**（统一驱动 DDL、Prompt、指标表达式、过滤条件映射与评测常量）
-- **SQL 安全与事实校验**：`sqlglot` 全 AST 与独立 `DBAPIAdapter` 双层拦截写入/DDL/可写 CTE/行锁，非超管 PG16 与非 root MySQL 8.0 真实库 CI 验证只读与超时；解读须过 `result_digest` 零误差精度核对
-- **工程与评测**：支持 Docker Compose 一键部署，**325 条测试**（含 6 页面 Playwright E2E、SSE 粘帧、可写 CTE 与故障注入）接入 CI；独立 holdout 集答案正确 30/30
+- **LangGraph** 有界自修复编排 + **`semantic.yaml` 单一事实源**（统一驱动 DDL、Prompt、指标表达式与过滤映射），并通过第二套 **B2B SaaS 订阅分析**业务域（`GET /api/domains`）验证跨 Schema 泛化
+- **SQL 安全、租户 RLS 与密钥管理**：`sqlglot` 全 AST 与独立 `DBAPIAdapter` 双层拦截写入/DDL/可写 CTE/行锁，支持 `X-Tenant-Id` AST 租户行级权限（防 `OR 1=1` 绕过）与外部 DSN Fernet 认证加密落盘；非超管 PG16 与非 root MySQL 8.0 真实库 CI 验证只读与超时；解读须过 `result_digest` 零误差精度核对
+- **工程与评测**：支持 Docker Compose 一键部署，**341 条测试**（含 6 页面 Playwright E2E、SSE 粘帧、可写 CTE、DSN 加密、多租户 RLS 与故障注入）接入 CI；独立 holdout 集答案正确 30/30
 
 <div align="center">
 <br />
