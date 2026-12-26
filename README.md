@@ -9,12 +9,21 @@
 
 <h1>Sun Shihao · Agent Engineer</h1>
 
-<p>专注 Agent 运行时、工具系统与评测工程</p>
+<p>专注 Agent 运行时、知识检索（RAG / 记忆）、工具系统与评测工程</p>
 
 <p>
   <a href="mailto:1665738773@qq.com"><img src="https://img.shields.io/badge/Open_to_Work-Agent_实习%20%2F%20全职-2ea44f?style=for-the-badge" alt="Open to Work" /></a>
   <a href="mailto:1665738773@qq.com"><img src="https://img.shields.io/badge/Email-1665738773%40qq.com-d14836?style=for-the-badge" alt="Email" /></a>
   <a href="https://github.com/search?q=author%3Asun-sh+is%3Apr+is%3Amerged+-user%3Asun-sh&type=pullrequests"><img src="https://img.shields.io/github/issues-search?query=author%3Asun-sh%20is%3Apr%20is%3Amerged%20-user%3Asun-sh&label=Merged%20PRs&color=2ea44f&style=for-the-badge" alt="Merged PRs" /></a>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Coding_Agent-24292f?style=flat-square" alt="Coding Agent" />
+  <img src="https://img.shields.io/badge/RAG_%26_Knowledge_Graph-24292f?style=flat-square" alt="RAG & Knowledge Graph" />
+  <img src="https://img.shields.io/badge/MCP_%26_Skills-24292f?style=flat-square" alt="MCP & Skills" />
+  <img src="https://img.shields.io/badge/Context_%26_Memory-24292f?style=flat-square" alt="Context & Memory" />
+  <img src="https://img.shields.io/badge/LangGraph_%26_NL2SQL-24292f?style=flat-square" alt="LangGraph & NL2SQL" />
+  <img src="https://img.shields.io/badge/Agent_Eval-24292f?style=flat-square" alt="Agent Eval" />
 </p>
 
 </div>
