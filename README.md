@@ -9,18 +9,12 @@
 
 <h1>Sun Shihao · Agent Engineer</h1>
 
-<p>做 Agent 工程，也给开源 Agent 项目修 bug。</p>
+<p>专注 Agent 运行时、工具系统与评测工程</p>
 
 <p>
   <a href="mailto:1665738773@qq.com"><img src="https://img.shields.io/badge/Open_to_Work-Agent_实习%20%2F%20全职-2ea44f?style=for-the-badge" alt="Open to Work" /></a>
   <a href="mailto:1665738773@qq.com"><img src="https://img.shields.io/badge/Email-1665738773%40qq.com-d14836?style=for-the-badge" alt="Email" /></a>
-</p>
-
-<p>
-  <a href="https://github.com/search?q=author%3Asun-sh+is%3Apr+is%3Amerged+-user%3Asun-sh&type=pullrequests"><img src="https://img.shields.io/github/issues-search?query=author%3Asun-sh%20is%3Apr%20is%3Amerged%20-user%3Asun-sh&label=Merged%20PRs&color=2ea44f&style=flat-square" alt="Merged PRs" /></a>
-  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <a href="https://github.com/search?q=author%3Asun-sh+is%3Apr+is%3Amerged+-user%3Asun-sh&type=pullrequests"><img src="https://img.shields.io/github/issues-search?query=author%3Asun-sh%20is%3Apr%20is%3Amerged%20-user%3Asun-sh&label=Merged%20PRs&color=2ea44f&style=for-the-badge" alt="Merged PRs" /></a>
 </p>
 
 </div>
@@ -40,7 +34,7 @@
 
 <details>
 <summary>
-  <a href="https://github.com/Tencent/WeKnora"><b>Tencent/WeKnora</b></a> · Go · RAG / Agent 知识库平台 &nbsp;
+  <a href="https://github.com/Tencent/WeKnora"><b>Tencent/WeKnora</b></a> · RAG / Agent 知识库平台 &nbsp;
   <a href="https://github.com/Tencent/WeKnora"><img src="https://img.shields.io/github/stars/Tencent/WeKnora?style=flat-square&label=Stars" alt="Stars" /></a>
   <a href="https://github.com/Tencent/WeKnora/pulls?q=is%3Apr+is%3Amerged+author%3Asun-sh"><img src="https://img.shields.io/github/issues-search?query=repo%3ATencent%2FWeKnora%20is%3Apr%20is%3Amerged%20author%3Asun-sh&label=merged&color=2ea44f&style=flat-square" alt="Merged" /></a>
 </summary>
@@ -72,7 +66,7 @@
 
 <details>
 <summary>
-  <a href="https://github.com/bytedance/deer-flow"><b>bytedance/deer-flow</b></a> · Python · 长任务 SuperAgent 框架 &nbsp;
+  <a href="https://github.com/bytedance/deer-flow"><b>bytedance/deer-flow</b></a> · 长任务 SuperAgent 框架 &nbsp;
   <a href="https://github.com/bytedance/deer-flow"><img src="https://img.shields.io/github/stars/bytedance/deer-flow?style=flat-square&label=Stars" alt="Stars" /></a>
   <a href="https://github.com/bytedance/deer-flow/pulls?q=is%3Apr+is%3Amerged+author%3Asun-sh"><img src="https://img.shields.io/github/issues-search?query=repo%3Abytedance%2Fdeer-flow%20is%3Apr%20is%3Amerged%20author%3Asun-sh&label=merged&color=2ea44f&style=flat-square" alt="Merged" /></a>
 </summary>
@@ -91,7 +85,7 @@
 
 <details>
 <summary>
-  <a href="https://github.com/langgenius/dify"><b>langgenius/dify</b></a> · Python · LLM 应用与 Agent 平台 &nbsp;
+  <a href="https://github.com/langgenius/dify"><b>langgenius/dify</b></a> · LLM 应用与 Agent 平台 &nbsp;
   <a href="https://github.com/langgenius/dify"><img src="https://img.shields.io/github/stars/langgenius/dify?style=flat-square&label=Stars" alt="Stars" /></a>
   <a href="https://github.com/langgenius/dify/pulls?q=is%3Apr+is%3Amerged+author%3Asun-sh"><img src="https://img.shields.io/github/issues-search?query=repo%3Alanggenius%2Fdify%20is%3Apr%20is%3Amerged%20author%3Asun-sh&label=merged&color=2ea44f&style=flat-square" alt="Merged" /></a>
 </summary>
@@ -109,7 +103,7 @@
 
 ## 个人项目
 
-### [Forge Agent](https://github.com/sun-sh/forge-agent) · 本机 Coding Agent · TypeScript
+### [Forge Agent](https://github.com/sun-sh/forge-agent) · 本机 Coding Agent
 
 <p>
   <a href="https://github.com/sun-sh/forge-agent"><img src="https://img.shields.io/github/stars/sun-sh/forge-agent?style=flat-square&label=Stars" alt="Stars" /></a>
@@ -123,7 +117,7 @@
 
 [项目主页](https://github.com/sun-sh/forge-agent) · [架构说明](https://github.com/sun-sh/forge-agent/blob/master/docs/architecture.md) · [评测记录](https://github.com/sun-sh/forge-agent/blob/master/docs/evaluation.md) · [最新版本](https://github.com/sun-sh/forge-agent/releases/latest)
 
-### [Atlas BI](https://github.com/sun-sh/atlas-bi-nl2sql) · NL2SQL 数据分析平台 · Python
+### [Atlas BI](https://github.com/sun-sh/atlas-bi-nl2sql) · NL2SQL 数据分析平台
 
 <p>
   <a href="https://github.com/sun-sh/atlas-bi-nl2sql"><img src="https://img.shields.io/github/stars/sun-sh/atlas-bi-nl2sql?style=flat-square&label=Stars" alt="Stars" /></a>
